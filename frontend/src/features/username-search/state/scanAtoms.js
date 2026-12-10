@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import { atomFamily } from 'jotai/utils';
+import { atomFamily } from 'jotai-family';
 
 export const buildInitialState = (source) => ({
   phase: 'idle', // idle | running | completed | cancelled | failed
