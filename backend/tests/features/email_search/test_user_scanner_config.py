@@ -49,6 +49,27 @@ class TestManifestShape:
     def test_the_manifest_file_is_valid_json_with_the_reviewed_version(self):
         raw = json.loads(cfg.MANIFEST_PATH.read_text())
         assert raw["package_version"] and raw["modules"]
+        assert raw["package_version"] == cfg.get_installed_version()
+
+    def test_modules_added_or_newly_loud_in_1523_have_explicit_safety_decisions(self):
+        manifest = cfg.load_manifest()
+        expected = {
+            "date24": ("dating", False),
+            "ekontakti": ("dating", True),
+            "flirtic": ("dating", False),
+            "happypancake": ("dating", True),
+            "meetnfly": ("dating", False),
+            "ravelry": ("community", False),
+            "svenvaher": ("dating", False),
+            "talkme": ("learning", False),
+            "trocvelo": ("shopping", True),
+            "tutvused": ("dating", False),
+        }
+
+        assert {
+            stem: (manifest[stem]["category"], manifest[stem]["run"]) for stem in expected
+        } == expected
+        assert all(manifest[stem].get("reason") for stem, (_, run) in expected.items() if not run)
 
 
 class TestManifestMatchesTheInstalledPackage:
@@ -115,7 +136,7 @@ class TestAvailability:
         assert cfg.is_available() is False
 
     def test_is_available_when_installed(self, monkeypatch):
-        monkeypatch.setattr(cfg.importlib_metadata, "version", lambda _name: "1.5.2.1")
+        monkeypatch.setattr(cfg.importlib_metadata, "version", lambda _name: "1.5.2.3")
 
         assert cfg.is_available() is True
-        assert cfg.get_installed_version() == "1.5.2.1"
+        assert cfg.get_installed_version() == "1.5.2.3"

@@ -1,5 +1,5 @@
 {
- "package_version": "1.5.2.1",
+ "package_version": "1.5.2.3",
  "modules": {
   "babestation": {
    "category": "adult",
@@ -98,6 +98,11 @@
    "category": "community",
    "run": true
   },
+  "ravelry": {
+   "category": "community",
+   "run": false,
+   "reason": "sends an account-recovery email to registered addresses"
+  },
   "stackoverflow": {
    "category": "community",
    "run": true
@@ -172,6 +177,24 @@
    "category": "crm",
    "run": true
   },
+  "date24": {
+   "category": "dating",
+   "run": false,
+   "reason": "submits the password-reset form, which can email the address owner"
+  },
+  "ekontakti": {
+   "category": "dating",
+   "run": true
+  },
+  "flirtic": {
+   "category": "dating",
+   "run": false,
+   "reason": "requests a password-reset email for registered accounts"
+  },
+  "happypancake": {
+   "category": "dating",
+   "run": true
+  },
   "lespark": {
    "category": "dating",
    "run": true
@@ -180,6 +203,11 @@
    "category": "dating",
    "run": true
   },
+  "meetnfly": {
+   "category": "dating",
+   "run": false,
+   "reason": "submits the password-reset form, which can email the address owner"
+  },
   "okcupid": {
    "category": "dating",
    "run": true
@@ -187,6 +215,16 @@
   "skout": {
    "category": "dating",
    "run": true
+  },
+  "svenvaher": {
+   "category": "dating",
+   "run": false,
+   "reason": "requests a password-reset verification email"
+  },
+  "tutvused": {
+   "category": "dating",
+   "run": false,
+   "reason": "uses the password-reset endpoint, which can email the address owner"
   },
   "atlassian": {
    "category": "dev",
@@ -565,7 +603,8 @@
   },
   "talkme": {
    "category": "learning",
-   "run": true
+   "run": false,
+   "reason": "upstream marks the login probe as loud; keep blocked to avoid possible owner notifications"
   },
   "talkpal": {
    "category": "learning",
@@ -744,6 +783,10 @@
    "run": true
   },
   "tindie": {
+   "category": "shopping",
+   "run": true
+  },
+  "trocvelo": {
    "category": "shopping",
    "run": true
   },
