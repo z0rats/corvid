@@ -8,13 +8,13 @@ def _run(coro):
 
 
 def test_get_installed_version_returns_the_pinned_version():
-    assert instagram_health_service.get_installed_version() == "4.15.3"
+    assert instagram_health_service.get_installed_version() == "4.16"
 
 
 def test_get_health_reports_version_and_session_status(monkeypatch):
     async def _fake_fetch_latest(package_name, timeout_seconds=5.0):
         assert package_name == "instaloader"
-        return "4.15.3"
+        return "4.16"
 
     async def _fake_is_session_configured(db):
         return True
@@ -26,8 +26,8 @@ def test_get_health_reports_version_and_session_status(monkeypatch):
 
     result = _run(instagram_health_service.get_health(db=None))
 
-    assert result.installed_version == "4.15.3"
-    assert result.latest_pypi_version == "4.15.3"
+    assert result.installed_version == "4.16"
+    assert result.latest_pypi_version == "4.16"
     assert result.update_available is False
     assert result.session_configured is True
 
