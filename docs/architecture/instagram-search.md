@@ -71,7 +71,7 @@ for this single case would be more invasive than validating on read. A malformed
 session (bad JSON, not a dict, missing a required key) logs a warning (never the value) and the
 lookup silently falls back to anonymous mode, rather than failing the request outright.
 
-## Findings (from reading the installed Instaloader's source, verified 2026-09-28, v4.15.3)
+## Findings (from reading the installed Instaloader's source, verified 2026-12-10, v4.16)
 
 - **File-session methods are `pickle`-based.** `InstaloaderContext.load_session_from_file`/
   `save_session_to_file` deserialize with `pickle.load` — loading one from untrusted content is
@@ -87,13 +87,15 @@ lookup silently falls back to anonymous mode, rather than failing the request ou
   anonymous one. `load_session`'s `username` argument is only recorded locally
   (`context.username = username`), never sent to Instagram or checked against the cookies, so a
   fixed placeholder (`SESSION_OWNER_PLACEHOLDER`) is used instead of tracking the real one.
-- **`Profile.from_username` only ever raises `ProfileNotExistsException`** — it resolves through
-  `api/v1/users/web_profile_info/`, which returns the full profile node (bio, counters, privacy
-  flag) for a private, unfollowed profile too. So "private profile without a following session →
-  return the available metadata with `is_private: true`, not an error" falls out of the library's
-  own behavior for Phase 1; no special-casing needed. `PrivateProfileNotFollowedException` is
-  still mapped defensively (`401 INSTAGRAM_SESSION_REQUIRED`) since a future Instaloader version
-  or a Phase 2 call path (`get_posts()`/`get_followers()`) could raise it.
+- **`Profile.from_username` reads the profile node embedded in the public profile page.** In v4.16
+  it no longer resolves the initial profile through `api/v1/users/web_profile_info/`, which can
+  reject professional profiles and some sessions. It collects the embedded `xig_user_by_username`
+  data and raises `ProfileNotExistsException` when the node has no profile ID; other request/status
+  errors still propagate to the shared exception mapper. Logged-out profiles are normalized from
+  that page data, while logged-in contexts retain the node for viewer-specific metadata lookups.
+  `PrivateProfileNotFollowedException` remains mapped defensively as
+  `INSTAGRAM_SESSION_REQUIRED` (401) for Phase 2 call paths such as
+  `get_posts()`/`get_followers()`.
 - **`Profile.profile_pic_url` can trigger its own blocking network call** when `iphone_support`
   is on (the default) and the context is logged in — it lazily fetches an iPhone-app-shaped
   endpoint for the HD URL. Reading it from the caller's side of `asyncio.to_thread`, after the

@@ -84,8 +84,8 @@ class TestInstagramHealth:
     def test_delegates_to_the_health_service(self, client, monkeypatch):
         async def fake_get_health(db):
             return InstagramHealthResponse(
-                installed_version="4.15.3",
-                latest_pypi_version="4.15.3",
+                installed_version="4.16",
+                latest_pypi_version="4.16",
                 update_available=False,
                 session_configured=True,
             )
@@ -96,5 +96,5 @@ class TestInstagramHealth:
 
         assert response.status_code == 200
         body = response.json()
-        assert body["installed_version"] == "4.15.3"
+        assert body["installed_version"] == "4.16"
         assert body["session_configured"] is True
