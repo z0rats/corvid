@@ -80,15 +80,15 @@ class TestReadInfoUserScanner:
     def test_reports_the_installed_version_and_runnable_module_count(self, client, monkeypatch):
         _patch_config(monkeypatch)
         monkeypatch.setattr(email_search_routes, "user_scanner_available", lambda: True)
-        monkeypatch.setattr(email_search_routes, "get_user_scanner_version", lambda: "1.5.2.1")
-        monkeypatch.setattr(email_search_routes, "runnable_module_count", lambda: 152)
+        monkeypatch.setattr(email_search_routes, "get_user_scanner_version", lambda: "1.5.2.3")
+        monkeypatch.setattr(email_search_routes, "runnable_module_count", lambda: 153)
 
         response = client.get("/api/email-search/info", params={"source": "user_scanner"})
 
         assert response.json() == {
             "tool": "user-scanner",
-            "version": "1.5.2.1",
-            "provider_count": 152,
+            "version": "1.5.2.3",
+            "provider_count": 153,
             "available": True,
             "blocked_reason": None,
             "latest_version": None,
@@ -98,7 +98,7 @@ class TestReadInfoUserScanner:
     def test_flags_a_missing_package_instead_of_failing(self, client, monkeypatch):
         _patch_config(monkeypatch)
         monkeypatch.setattr(email_search_routes, "user_scanner_available", lambda: False)
-        monkeypatch.setattr(email_search_routes, "runnable_module_count", lambda: 152)
+        monkeypatch.setattr(email_search_routes, "runnable_module_count", lambda: 153)
 
         body = client.get("/api/email-search/info", params={"source": "user_scanner"}).json()
 
@@ -109,8 +109,8 @@ class TestReadInfoUserScanner:
     def test_warns_up_front_that_tor_or_a_proxy_blocks_the_scan(self, client, monkeypatch, routing):
         _patch_config(monkeypatch, **routing)
         monkeypatch.setattr(email_search_routes, "user_scanner_available", lambda: True)
-        monkeypatch.setattr(email_search_routes, "get_user_scanner_version", lambda: "1.5.2.1")
-        monkeypatch.setattr(email_search_routes, "runnable_module_count", lambda: 152)
+        monkeypatch.setattr(email_search_routes, "get_user_scanner_version", lambda: "1.5.2.3")
+        monkeypatch.setattr(email_search_routes, "runnable_module_count", lambda: 153)
 
         body = client.get("/api/email-search/info", params={"source": "user_scanner"}).json()
 
