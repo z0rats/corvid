@@ -280,7 +280,7 @@ networkx==2.8.8
     # via
     #   maigret
     #   pyvis
-newspaper4k==0.9.6
+newspaper4k==0.9.6.1
     # via -r requirements.in
 numpy==2.5.5
     # via -r requirements.in
