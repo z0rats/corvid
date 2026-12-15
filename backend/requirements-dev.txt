@@ -441,7 +441,7 @@ networkx==2.8.8
     #   -c requirements.txt
     #   maigret
     #   pyvis
-newspaper4k==0.9.6
+newspaper4k==0.9.6.1
     # via
     #   -c requirements.txt
     #   -r requirements.in
