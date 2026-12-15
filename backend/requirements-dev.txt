@@ -214,7 +214,7 @@ fake-useragent==2.2.0
     # via
     #   -c requirements.txt
     #   requests-html
-fastapi==0.163.1
+fastapi==0.165.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -329,7 +329,7 @@ idna==3.18
     #   yarl
 iniconfig==2.3.0
     # via pytest
-instaloader==4.16
+instaloader==4.16.1
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -379,7 +379,7 @@ logfire-api==4.37.0
     # via
     #   -c requirements.txt
     #   pydantic-graph
-lxml[html-clean]==6.1.3
+lxml[html-clean]==6.2.1
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -395,7 +395,7 @@ lxml-html-clean==0.4.5
     #   -c requirements.txt
     #   lxml
     #   mailcat-osint
-maigret[pdf]==0.6.6
+maigret[pdf]==0.6.7
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -449,7 +449,7 @@ numpy==2.5.5
     # via
     #   -c requirements.txt
     #   -r requirements.in
-openai==3.32.0
+openai==3.69.1
     # via
     #   -c requirements.txt
     #   pydantic-ai-slim
@@ -487,7 +487,7 @@ pdfminer-six==20260107
     # via
     #   -c requirements.txt
     #   pdfplumber
-pdfplumber==0.11.10
+pdfplumber==0.11.11
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -547,7 +547,7 @@ pycparser==3.0
     # via
     #   -c requirements.txt
     #   cffi
-pydantic[email]==2.14.3
+pydantic[email]==2.14.4
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -558,15 +558,15 @@ pydantic[email]==2.14.3
     #   pydantic-ai-slim
     #   pydantic-graph
     #   pydantic-settings
-pydantic-ai-slim[anthropic,openai]==2.69.0
+pydantic-ai-slim[anthropic,openai]==2.77.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
-pydantic-core==2.50.4
+pydantic-core==2.50.5
     # via
     #   -c requirements.txt
     #   pydantic
-pydantic-graph==2.69.0
+pydantic-graph==2.77.0
     # via
     #   -c requirements.txt
     #   pydantic-ai-slim
@@ -598,7 +598,7 @@ pypdf==6.21.2
     # via
     #   -c requirements.txt
     #   xhtml2pdf
-pypdfium2==5.12.1
+pypdfium2==5.15.2
     # via
     #   -c requirements.txt
     #   pdfplumber
@@ -655,7 +655,7 @@ pyyaml==6.0.3
     #   newspaper4k
     #   pyhanko
     #   uvicorn
-regex==2026.11.15
+regex==2026.11.30
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -695,7 +695,7 @@ rich==15.0.0
     #   -c requirements.txt
     #   curl-cffi
     #   user-scanner
-ruff==0.17.5
+ruff==0.17.6
     # via -r requirements-dev.in
 selenium==4.46.0
     # via
@@ -747,7 +747,7 @@ stack-data==0.6.3
     # via
     #   -c requirements.txt
     #   ipython
-starlette==1.3.1
+starlette==1.10.0
     # via
     #   -c requirements.txt
     #   fastapi
@@ -795,11 +795,12 @@ trio-websocket==0.12.2
     # via
     #   -c requirements.txt
     #   selenium
-truststore==0.10.4
+truststore==0.10.5
     # via
     #   -c requirements.txt
     #   httpcore2
     #   httpx2
+    #   pydantic-ai-slim
 typing-extensions==4.16.0
     # via
     #   -c requirements.txt
@@ -847,7 +848,7 @@ user-scanner==1.5.2.3
     # via
     #   -c requirements.txt
     #   -r requirements.in
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.55.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
