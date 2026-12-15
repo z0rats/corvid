@@ -541,7 +541,7 @@ urllib3[socks]==2.8.0
     #   pyppeteer
     #   requests
     #   selenium
-user-scanner==1.5.2.3
+user-scanner==1.5.2.6
     # via -r requirements.in
 uvicorn[standard]==0.54.0
     # via -r requirements.in
